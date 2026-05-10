@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Dera's Kilishi – Premium Kilishi Delivery</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ─── TOKENS ─────────────────────────────── */
+:root{
+  --ink:#1a0800;
+  --green:#8B4513;
+  --green-mid:#a0522d;
+  --green-light:#fdf0e0;
+  --cream:#faf4ec;
+  --orange:#c8420a;
+  --white:#ffffff;
+  --muted:#7a4a2a;
+  --card-bg:#ffffff;
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);overflow-x:hidden;}
+img{display:block;width:100%;object-fit:cover;}
+a{text-decoration:none;color:inherit;}
+
+/* ─── SCROLLBAR ─────────────────────────── */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--cream);}
+::-webkit-scrollbar-thumb{background:var(--green-mid);border-radius:3px;}
+
+/* ─── NAV ───────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 6%;height:68px;
+  transition:background .35s,box-shadow .35s;
+}
+nav.scrolled{background:rgba(26,8,0,.97);box-shadow:0 4px 24px rgba(0,0,0,.25);}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Fraunces',serif;font-size:1.5rem;font-weight:900;color:var(--white);}
+.logo-dot{width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block;margin-left:2px;}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none;}
+.nav-links a{color:rgba(255,255,255,.8);font-size:.9rem;font-weight:500;transition:color .2s;}
+.nav-links a:hover{color:var(--white);}
+.nav-cta{
+  background:var(--orange);color:var(--white);
+  padding:10px 24px;border-radius:40px;font-weight:600;font-size:.88rem;
+  transition:transform .2s,background .2s;display:flex;align-items:center;gap:8px;
+}
+.nav-cta:hover{background:#a33508;transform:translateY(-2px);}
+.hamburger{display:none;background:none;border:none;color:var(--white);font-size:1.4rem;cursor:pointer;}
+.hamburger i{transition:transform .3s ease;display:inline-block;}
+.hamburger.menu-open i{transform:rotate(90deg);}
+
+/* ─── HERO ───────────────────────────────── */
+#hero{
+  position:relative;min-height:100vh;
+  display:flex;align-items:center;
+  background:var(--ink);overflow:hidden;
+}
+@media(min-width:861px){
+  #hero{height:100vh;min-height:unset;}
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1529417305485-480f579e7578?w=1600&auto=format&fit=crop') center/cover no-repeat;
+  opacity:.38;
+  transform:scale(1.04);
+  animation:bgZoom 14s ease-in-out infinite alternate;
+}
+@keyframes bgZoom{to{transform:scale(1.12);}}
+.hero-gradient{position:absolute;inset:0;background:linear-gradient(120deg,rgba(13,5,0,.97) 45%,rgba(13,5,0,.7));}
+
+@media(max-width:860px){
+  .hero-bg{
+    background:url('https://images.unsplash.com/photo-1529417305485-480f579e7578?w=1200&auto=format&fit=crop') center/cover no-repeat;
+    opacity:1;
+  }
+  .hero-gradient{background:rgba(13,5,0,.7);}
+  .hero-card-wrap{display:none;}
+}
+
+.hero-inner{
+  position:relative;z-index:2;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  gap:60px;width:100%;max-width:1280px;margin:0 auto;padding:80px 6% 60px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
+  color:var(--green-light);padding:7px 16px;border-radius:30px;font-size:.8rem;font-weight:600;
+  margin-bottom:22px;backdrop-filter:blur(6px);
+  animation:fadeUp .7s ease both;
+}
+.hero-badge i{color:var(--orange);}
+.hero-text h1{
+  font-family:'Fraunces',serif;font-size:clamp(3rem,5.5vw,5.2rem);
+  line-height:1.06;color:var(--white);
+  animation:fadeUp .7s .15s ease both;
+}
+.hero-text h1 em{font-style:italic;color:var(--green-mid);}
+.hero-text p{
+  color:rgba(255,255,255,.65);font-size:1rem;line-height:1.8;
+  max-width:440px;margin:16px 0 28px;
+  animation:fadeUp .7s .3s ease both;
+}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .7s .45s ease both;}
+.btn-main{
+  background:var(--orange);color:var(--white);padding:15px 32px;border-radius:40px;
+  font-weight:600;font-size:.96rem;display:inline-flex;align-items:center;gap:9px;
+  transition:transform .2s,background .2s;
+}
+.btn-main:hover{background:#a33508;transform:translateY(-3px);}
+.btn-ghost{
+  border:2px solid rgba(255,255,255,.3);color:var(--white);padding:13px 28px;border-radius:40px;
+  font-weight:600;font-size:.96rem;display:inline-flex;align-items:center;gap:9px;
+  transition:border-color .2s,background .2s;
+}
+.btn-ghost:hover{border-color:var(--white);background:rgba(255,255,255,.08);}
+
+.hero-stats{
+  display:flex;gap:32px;margin-top:32px;
+  animation:fadeUp .7s .6s ease both;
+}
+.stat-num{font-family:'Fraunces',serif;font-size:2rem;font-weight:900;color:var(--white);}
+.stat-label{font-size:.78rem;color:rgba(255,255,255,.5);margin-top:2px;}
+
+.hero-card-wrap{
+  position:relative;
+  animation:fadeUp .8s .2s ease both;
+}
+.hero-card-main{
+  border-radius:24px;overflow:hidden;height:360px;
+  box-shadow:0 40px 80px rgba(0,0,0,.5);
+}
+.hero-card-main img{height:100%;}
+.hero-float{
+  position:absolute;bottom:-22px;left:-28px;
+  background:var(--white);border-radius:18px;padding:14px 18px;
+  display:flex;align-items:center;gap:12px;
+  box-shadow:0 12px 40px rgba(0,0,0,.15);
+  min-width:200px;
+  animation:float 3.5s ease-in-out infinite;
+}
+@keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.float-icon{
+  width:46px;height:46px;border-radius:12px;background:var(--green-light);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green-mid);font-size:1.2rem;flex-shrink:0;
+}
+.float-text p{font-size:.75rem;color:var(--muted);}
+.float-text strong{font-size:.95rem;font-weight:700;color:var(--ink);}
+
+.hero-float2{
+  position:absolute;top:-18px;right:-20px;
+  background:var(--orange);border-radius:18px;padding:12px 16px;
+  display:flex;align-items:center;gap:10px;
+  box-shadow:0 12px 30px rgba(200,66,10,.4);
+  animation:float 4s .8s ease-in-out infinite;
+}
+.hero-float2 i{color:var(--white);font-size:1.2rem;}
+.hero-float2 div p{font-size:.72rem;color:rgba(255,255,255,.75);}
+.hero-float2 div strong{color:var(--white);font-size:.9rem;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+
+/* ─── SCROLL INDICATOR ───────────────────── */
+.scroll-hint{
+  position:absolute;bottom:28px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:rgba(255,255,255,.4);font-size:.75rem;z-index:2;
+}
+.scroll-line{width:1px;height:44px;background:rgba(255,255,255,.2);position:relative;overflow:hidden;}
+.scroll-line::after{
+  content:'';position:absolute;top:-100%;left:0;right:0;height:100%;
+  background:rgba(255,255,255,.6);
+  animation:scrollDrop 1.6s ease-in-out infinite;
+}
+@keyframes scrollDrop{to{top:200%;}}
+
+/* ─── SHARED SECTION STYLES ─────────────── */
+.section-tag{
+  display:inline-flex;align-items:center;gap:7px;
+  color:var(--green-mid);font-size:.78rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;
+}
+.section-tag i{color:var(--orange);}
+.section-title{
+  font-family:'Fraunces',serif;font-size:clamp(1.9rem,3.2vw,3rem);
+  line-height:1.18;color:var(--ink);
+}
+.section-title em{font-style:italic;color:var(--orange);}
+
+/* ─── OUR STORY ──────────────────────────── */
+#story{padding:110px 6%;background:var(--cream);}
+.story-inner{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:80px;
+}
+.story-imgs{position:relative;}
+.story-img-main{border-radius:22px;overflow:hidden;height:480px;}
+.story-img-main img{height:100%;}
+.story-img-main > div{height:100%;}
+.story-img-css--main{width:100%;height:100%;position:relative;background:repeating-linear-gradient(10deg,#3a1608 0px,#5c2a10 5px,#2d1005 10px,#6b3015 15px,#3a1608 20px),linear-gradient(160deg,#4a1e09 0%,#2d1005 45%,#5c2a10 100%);}
+.story-img-css--main::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 15% 55%,rgba(200,66,10,.35) 0%,transparent 18%),radial-gradient(circle at 70% 25%,rgba(160,82,45,.3) 0%,transparent 14%),radial-gradient(circle at 40% 80%,rgba(200,66,10,.2) 0%,transparent 20%),radial-gradient(circle at 85% 60%,rgba(90,40,10,.4) 0%,transparent 16%);}
+.story-img-css--main::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(95deg,transparent 0px,transparent 28px,rgba(0,0,0,.22) 28px,rgba(0,0,0,.22) 34px,transparent 34px,transparent 62px,rgba(255,255,255,.04) 62px,rgba(255,255,255,.04) 65px);}
+.story-img-css--accent{width:100%;height:100%;position:relative;background:repeating-linear-gradient(25deg,#7a0d00 0px,#a02000 4px,#5c0900 8px,#9b1800 12px,#7a0d00 16px),linear-gradient(135deg,#8b1500 0%,#5c0800 60%,#c8420a 100%);}
+.story-img-css--accent::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 30%,rgba(255,120,30,.25) 0%,transparent 40%),radial-gradient(circle at 75% 70%,rgba(180,40,0,.3) 0%,transparent 35%);}
+.story-img-accent{
+  position:absolute;bottom:-30px;right:-30px;
+  width:220px;height:220px;border-radius:18px;overflow:hidden;
+  border:6px solid var(--white);
+  box-shadow:0 16px 40px rgba(0,0,0,.15);
+}
+.story-ribbon{
+  position:absolute;top:28px;left:-20px;
+  background:var(--orange);color:var(--white);
+  padding:10px 18px;border-radius:12px;
+  font-size:.8rem;font-weight:700;
+  box-shadow:0 8px 20px rgba(200,66,10,.35);
+}
+.story-content .section-title{margin-bottom:20px;color:var(--ink);}
+.story-content p{color:var(--muted);font-size:.97rem;line-height:1.85;margin-bottom:16px;}
+.story-pillars{
+  display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:30px 0;
+}
+.pillar{
+  background:var(--white);border-radius:14px;padding:18px 16px;
+  display:flex;align-items:flex-start;gap:12px;
+  box-shadow:0 4px 14px rgba(0,0,0,.06);
+  border:1px solid #efe0cc;
+}
+.pillar-icon{
+  width:40px;height:40px;border-radius:10px;background:var(--green-light);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--green-mid);font-size:1rem;flex-shrink:0;
+}
+.pillar h5{font-size:.88rem;font-weight:700;margin-bottom:3px;color:var(--ink);}
+.pillar p{font-size:.78rem;color:var(--muted);line-height:1.5;}
+.story-link{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--orange);color:var(--white);
+  padding:13px 28px;border-radius:40px;font-weight:600;font-size:.92rem;
+  transition:background .2s,gap .2s;
+}
+.story-link:hover{background:#a33508;gap:14px;}
+
+/* ─── MENU ───────────────────────────────── */
+#menu{padding:110px 6%;background:var(--white);}
+.menu-head{max-width:1200px;margin:0 auto 48px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:20px;}
+.menu-head .right{display:flex;gap:10px;flex-wrap:wrap;}
+.filter-btn{
+  padding:9px 20px;border-radius:30px;font-size:.85rem;font-weight:600;
+  border:2px solid #e8d5bc;background:transparent;cursor:pointer;
+  transition:all .2s;color:var(--muted);
+}
+.filter-btn.active,.filter-btn:hover{background:var(--orange);border-color:var(--orange);color:var(--white);}
+.menu-grid{
+  max-width:1200px;margin:0 auto;
+  display:grid;grid-template-columns:repeat(2,1fr);gap:28px;
+}
+.menu-card{
+  border-radius:var(--r);overflow:hidden;background:var(--card-bg);
+  border:1.5px solid #eddfcc;
+  transition:transform .3s,box-shadow .3s;
+}
+.menu-card:hover{transform:translateY(-8px);box-shadow:0 24px 60px rgba(0,0,0,.1);}
+.menu-img{height:210px;overflow:hidden;position:relative;}
+.menu-img img{height:100%;width:100%;object-fit:cover;transition:transform .45s;}
+.menu-card:hover .menu-img img{transform:scale(1.07);}
+.menu-img-bg{width:100%;height:210px;background-size:cover;background-position:center;transition:transform .45s;position:relative;display:block;}
+.menu-img-bg::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(92deg,transparent 0px,transparent 18px,rgba(0,0,0,0.06) 18px,rgba(0,0,0,0.06) 22px);pointer-events:none;}
+.menu-card:hover .menu-img-bg{transform:scale(1.07);}
+.menu-badge{
+  position:absolute;top:12px;left:12px;
+  background:var(--orange);color:var(--white);
+  font-size:.7rem;font-weight:700;padding:4px 10px;border-radius:20px;
+}
+.menu-badge.mild{background:var(--green);}
+.fav-btn{
+  position:absolute;top:12px;right:12px;
+  width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.9);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--muted);border:none;cursor:pointer;font-size:.9rem;
+  transition:color .2s,background .2s;
+}
+.fav-btn:hover,.fav-btn.active{color:var(--orange);background:var(--white);}
+.menu-body{padding:18px 18px 20px;}
+.menu-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;}
+.menu-category{font-size:.72rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.8px;}
+.menu-stars{color:#f4a327;font-size:.78rem;}
+.menu-stars span{color:var(--muted);margin-left:3px;}
+.menu-body h3{font-size:1.05rem;font-weight:700;margin-bottom:6px;color:var(--ink);}
+.menu-body p{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:16px;}
+.menu-footer{display:flex;align-items:center;justify-content:space-between;}
+.menu-price{font-family:'Fraunces',serif;font-size:1.3rem;font-weight:700;color:var(--green-mid);}
+.add-btn{
+  background:var(--orange);color:var(--white);
+  border:none;padding:9px 18px;border-radius:30px;
+  font-size:.82rem;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:6px;
+  transition:background .2s,transform .15s;
+}
+.add-btn:hover{background:#a33508;transform:translateY(-1px);}
+.menu-more{text-align:center;margin-top:44px;}
+.btn-more{
+  border:2px solid var(--ink);color:var(--ink);
+  padding:13px 36px;border-radius:40px;font-weight:600;font-size:.95rem;
+  background:transparent;cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-more:hover{background:var(--ink);color:var(--white);}
+
+/* ─── REVIEWS ────────────────────────────── */
+#reviews{padding:110px 6%;background:var(--white);}
+.reviews-inner{max-width:1200px;margin:0 auto;}
+.reviews-head{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:30px;margin-bottom:60px;}
+/* ─── REVIEWS CAROUSEL ───────────────────── */
+.reviews-carousel-wrap{position:relative;max-width:760px;margin:0 auto;}
+.reviews-carousel-track{position:relative;}
+.reviews-carousel-track .review-card{
+  position:absolute;top:0;left:0;width:100%;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity .55s ease, visibility .55s ease;
+  transform:none;
+}
+.reviews-carousel-track .review-card.active{
+  position:relative;
+  opacity:1;
+  visibility:visible;
+}
+.reviews-carousel-track .review-card:hover{transform:none;}
+.reviews-nav{
+  display:flex;align-items:center;justify-content:center;
+  gap:16px;margin-top:32px;
+}
+.rev-carousel-btn{
+  width:40px;height:40px;border-radius:50%;
+  border:2px solid rgba(160,82,45,.4);background:transparent;
+  color:var(--green-mid);font-size:.95rem;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.rev-carousel-btn:hover{background:var(--orange);border-color:var(--orange);color:var(--white);}
+.rev-dots{display:flex;gap:8px;align-items:center;}
+.rev-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(160,82,45,.25);border:none;cursor:pointer;padding:0;
+  transition:background .3s,transform .3s,width .3s;
+}
+.rev-dot.active{background:var(--orange);transform:scale(1.25);width:22px;border-radius:4px;}
+.rev-progress{
+  width:100%;max-width:760px;margin:16px auto 0;
+  height:3px;background:rgba(160,82,45,.15);border-radius:2px;overflow:hidden;
+}
+.rev-progress-bar{height:100%;background:var(--orange);border-radius:2px;width:0%;transition:width linear;}
+
+.review-card{
+  background:var(--cream);border-radius:var(--r);padding:24px;
+  box-shadow:0 4px 18px rgba(0,0,0,.05);
+  border:1px solid #eddfcc;
+  transition:transform .25s;
+}
+.review-card:hover{transform:translateY(-4px);}
+.review-top{display:flex;align-items:center;gap:13px;margin-bottom:14px;}
+.rev-avatar{width:48px;height:48px;border-radius:50%;overflow:hidden;border:2px solid var(--green-mid);flex-shrink:0;}
+.rev-avatar img{height:100%;}
+.rev-name{font-weight:700;font-size:.92rem;color:var(--ink);}
+.rev-date{font-size:.73rem;color:var(--muted);}
+.rev-stars{color:var(--green-mid);font-size:.78rem;margin:2px 0;}
+.review-card p{font-size:.87rem;color:var(--muted);line-height:1.72;}
+.rev-dish{
+  display:inline-flex;align-items:center;gap:5px;
+  margin-top:12px;background:var(--green-light);color:var(--green);
+  padding:4px 10px;border-radius:20px;font-size:.72rem;font-weight:700;
+}
+.rev-helpful{
+  margin-top:14px;display:flex;align-items:center;gap:14px;
+  font-size:.78rem;color:var(--muted);
+}
+.rev-helpful button{
+  background:none;border:1px solid #d8c4a8;border-radius:20px;
+  padding:4px 12px;cursor:pointer;font-size:.75rem;color:var(--muted);
+  display:inline-flex;align-items:center;gap:5px;transition:all .2s;
+}
+.rev-helpful button:hover{background:var(--green-light);border-color:var(--green-mid);color:var(--green-mid);}
+
+/* ─── FOOTER ─────────────────────────────── */
+footer{
+  background:var(--ink);color:rgba(250,244,236,.55);
+  padding:30px 6%;display:flex;align-items:center;
+  justify-content:space-between;flex-wrap:wrap;gap:16px;
+}
+.footer-logo{font-family:'Fraunces',serif;font-size:1.3rem;color:var(--white);font-weight:900;display:flex;align-items:center;gap:6px;}
+.footer-links{display:flex;gap:22px;}
+.footer-links a{font-size:.83rem;transition:color .2s;}
+.footer-links a:hover{color:var(--white);}
+.footer-socials{display:flex;gap:12px;}
+.footer-socials a{
+  width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;color:rgba(255,255,255,.6);
+  transition:all .2s;
+}
+.footer-socials a:hover{background:var(--orange);border-color:var(--orange);color:var(--white);}
+
+/* ─── CART TOAST ─────────────────────────── */
+.toast{
+  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--orange);color:var(--white);
+  padding:12px 24px;border-radius:40px;font-weight:600;font-size:.88rem;
+  z-index:999;display:flex;align-items:center;gap:9px;
+  transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 12px 30px rgba(200,66,10,.4);
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+
+/* ─── MOBILE NAV MENU ────────────────────── */
+.mobile-menu{
+  display:flex;position:fixed;inset:0;background:var(--ink);z-index:190;
+  flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  transform:translateX(100%);
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+  visibility:hidden;
+}
+.mobile-menu.open{transform:translateX(0);visibility:visible;}
+.mobile-menu a{font-family:'Fraunces',serif;font-size:2rem;color:var(--white);font-weight:700;}
+.mobile-menu a:hover{color:var(--green-mid);}
+.mobile-close{
+  position:absolute;top:22px;right:6%;background:none;border:none;
+  color:var(--white);font-size:1.6rem;cursor:pointer;
+}
+
+/* ─── RESPONSIVE ─────────────────────────── */
+@media(max-width:1024px){
+  .menu-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:860px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;padding-top:100px;}
+  .hero-card-wrap{max-width:480px;margin:0 auto;}
+  .story-inner{grid-template-columns:1fr;gap:40px;}
+  .story-imgs{max-width:480px;margin:0 auto;}
+  .story-img-accent{right:-10px;bottom:-16px;width:160px;height:160px;}
+  .menu-head{flex-direction:column;align-items:flex-start;}
+  .reviews-carousel-wrap{max-width:100%;}
+}
+@media(max-width:680px){
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:block;}
+  .hero-stats{gap:20px;}
+  .menu-grid{grid-template-columns:1fr;}
+  .footer-links{display:none;}
+  .story-pillars{grid-template-columns:1fr;}
+  .hero-float2{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav id="main-nav">
+  <div class="logo"><i class="fa-solid fa-fire-flame-curved"></i> Dera's Kilishi<span class="logo-dot"></span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Shop</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a href="#menu" class="nav-cta"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+  <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+</nav>
+
+<!-- mobile menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <button class="mobile-close" id="mobile-close"><i class="fa-solid fa-xmark"></i></button>
+  <a href="#hero" class="mm-link">Home</a>
+  <a href="#story" class="mm-link">Our Story</a>
+  <a href="#menu" class="mm-link">Shop</a>
+  <a href="#reviews" class="mm-link">Reviews</a>
+  <a href="#menu" class="btn-main mm-link" style="margin-top:10px;"><i class="fa-solid fa-bag-shopping"></i> Order Now</a>
+</div>
+
+<!-- ═══ HERO ═══ -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-gradient"></div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <h1 style="font-size:clamp(2.7rem,4.95vw,4.68rem);">Nigeria's finest<br><em>kilishi, delivered</em><br>nationwide.</h1>
+      <p>Hand-spiced, sun-dried perfection — bold Northern flavour, straight to your door. Nationwide delivery. Free delivery for all UNIBEN students and staff.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-main"><i class="fa-solid fa-fire-flame-curved"></i> Shop Kilishi</a>
+        <a href="#story" class="btn-ghost"><i class="fa-solid fa-play"></i> Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">48<span style="color:var(--orange)">hr</span></div>
+          <div class="stat-label">Nationwide delivery</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">4.9<span style="color:var(--orange)">★</span></div>
+          <div class="stat-label">Customer rating</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">20<span style="color:var(--orange)">k+</span></div>
+          <div class="stat-label">Happy customers</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-card-wrap">
+      <div class="hero-card-main">
+        <img src="https://images.unsplash.com/photo-1529417305485-480f579e7578?w=800&auto=format&fit=crop" alt="Premium Kilishi"/>
+      </div>
+      <div class="hero-float">
+        <div class="float-icon"><i class="fa-solid fa-truck-fast"></i></div>
+        <div class="float-text">
+          <p>Your order is on its way</p>
+          <strong>UNIBEN – Free delivery</strong>
+        </div>
+      </div>
+      <div class="hero-float2">
+        <i class="fa-solid fa-star"></i>
+        <div>
+          <p>Today's best seller</p>
+          <strong>Suya Kilishi 500g</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ═══ OUR STORY ═══ -->
+<section id="story">
+  <div class="story-inner">
+    <div class="story-imgs">
+      <div class="story-img-main">
+        <img src="https://images.unsplash.com/photo-1606787366850-de6330128bfc?w=900&auto=format&fit=crop" alt="Kilishi preparation"/>
+      </div>
+      <div class="story-img-accent">
+        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=500&auto=format&fit=crop" alt="Spices"/>
+      </div>
+    </div>
+
+    <div class="story-content">
+      <div class="section-tag"><i class="fa-solid fa-heart"></i> Our Story</div>
+      <h2 class="section-title">Born from a<br><em>love of kilishi</em></h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua, ut enim ad minim veniam quis nostrud exercitation ullamco laboris.</p>
+      <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim.</p>
+
+      <div class="story-pillars">
+        <div class="pillar">
+          <div class="pillar-icon"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <h5>Premium Quality</h5>
+            <p>Only the leanest cuts make the cut — hand-selected and inspected before every batch.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><i class="fa-solid fa-truck-fast"></i></div>
+          <div>
+            <h5>Nationwide Delivery</h5>
+            <p>We deliver to every state in Nigeria. UNIBEN orders are always free.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><i class="fa-solid fa-box-open"></i></div>
+          <div>
+            <h5>Freshly Packaged</h5>
+            <p>Sealed and dispatched the same day — so every order arrives at peak freshness.</p>
+          </div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon"><i class="fa-solid fa-fire-burner"></i></div>
+          <div>
+            <h5>Master Spiced</h5>
+            <p>Each batch is hand-rubbed with our signature suya-spice blend by expert malams.</p>
+          </div>
+        </div>
+      </div>
+      <a href="#menu" class="story-link">Shop our kilishi <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MENU ═══ -->
+<section id="menu">
+  <div class="menu-head">
+    <div>
+      <div class="section-tag"><i class="fa-solid fa-fire-flame-curved"></i> Fresh Batches</div>
+      <h2 class="section-title">Our <em>signature</em> kilishi</h2>
+    </div>
+    <div class="right">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="popular">Popular</button>
+      <button class="filter-btn" data-filter="mild">Mild</button>
+      <button class="filter-btn" data-filter="new">New</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menu-grid">
+
+    <!-- 1. Classic Suya Kilishi -->
+    <div class="menu-card" data-cat="popular">
+      <div class="menu-img">
+        <div class="menu-img-bg" style="background-image:url('https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=700&auto=format&fit=crop');background-size:cover;background-position:center;">
+        </div>
+        <span class="menu-badge">Best Seller</span>
+        <button class="fav-btn" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-body">
+        <div class="menu-meta">
+          <span class="menu-category">Beef Kilishi</span>
+          <span class="menu-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(412)</span></span>
+        </div>
+        <h3>Classic Suya Kilishi – 500g</h3>
+        <p>The original. Thin-sliced beef hand-rubbed in groundnut oil and our house suya-yaji blend, slow sun-dried for 48 hours to perfection.</p>
+        <div class="menu-footer">
+          <span class="menu-price">₦4,500</span>
+          <button class="add-btn" data-name="Classic Suya Kilishi"><i class="fa-solid fa-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Extra Pepper Kilishi -->
+    <div class="menu-card" data-cat="popular new">
+      <div class="menu-img">
+        <div class="menu-img-bg" style="background-image:url('https://images.unsplash.com/photo-1544025162-d76694265947?w=700&auto=format&fit=crop');background-size:cover;background-position:center;">
+        </div>
+        <span class="menu-badge">Fiery 🔥</span>
+        <button class="fav-btn" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-body">
+        <div class="menu-meta">
+          <span class="menu-category">Beef Kilishi</span>
+          <span class="menu-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(198)</span></span>
+        </div>
+        <h3>Extra Pepper Kilishi – 500g</h3>
+        <p>Double the tatashe, triple the yaji heat. Thickly coated in red pepper and groundnut paste — a Northern street-market classic for the bold.</p>
+        <div class="menu-footer">
+          <span class="menu-price">₦4,800</span>
+          <button class="add-btn" data-name="Extra Pepper Kilishi"><i class="fa-solid fa-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Garlic & Ginger Kilishi -->
+    <div class="menu-card" data-cat="mild">
+      <div class="menu-img">
+        <div class="menu-img-bg" style="background-image:url('https://images.unsplash.com/photo-1598103442097-8b74394b95c7?w=700&auto=format&fit=crop');background-size:cover;background-position:center;">
+        </div>
+        <span class="menu-badge mild">Mild</span>
+        <button class="fav-btn" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-body">
+        <div class="menu-meta">
+          <span class="menu-category">Beef Kilishi</span>
+          <span class="menu-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><span>(304)</span></span>
+        </div>
+        <h3>Garlic & Ginger Kilishi – 500g</h3>
+        <p>Low heat, deep flavour. Marinated in crushed garlic, fresh ginger, and dawadawa — a smooth, aromatic kilishi perfect for first-timers and spice-sensitive lovers.</p>
+        <div class="menu-footer">
+          <span class="menu-price">₦4,500</span>
+          <button class="add-btn" data-name="Garlic Ginger Kilishi"><i class="fa-solid fa-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Honey & Clove Kilishi -->
+    <div class="menu-card" data-cat="mild new">
+      <div class="menu-img">
+        <div class="menu-img-bg" style="background-image:url('https://images.unsplash.com/photo-1609167830220-7164aa360951?w=700&auto=format&fit=crop');background-size:cover;background-position:center;">
+        </div>
+        <span class="menu-badge mild">New</span>
+        <button class="fav-btn" aria-label="Favourite"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-body">
+        <div class="menu-meta">
+          <span class="menu-category">Specialty Kilishi</span>
+          <span class="menu-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i><span>(89)</span></span>
+        </div>
+        <h3>Honey & Clove Kilishi – 500g</h3>
+        <p>A sweet-savoury craft variety — wild honey glaze, cloves, and a whisper of cinnamon sun-dried into the beef. Unique, addictive, and unlike anything else on the market.</p>
+        <div class="menu-footer">
+          <span class="menu-price">₦5,200</span>
+          <button class="add-btn" data-name="Honey Clove Kilishi"><i class="fa-solid fa-plus"></i> Add</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="menu-more">
+    <button class="btn-more"><i class="fa-solid fa-fire-flame-curved"></i> View full range</button>
+  </div>
+</section>
+
+<!-- ═══ REVIEWS ═══ -->
+<section id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-head">
+      <div>
+        <div class="section-tag"><i class="fa-solid fa-star"></i> Community Reviews</div>
+        <h2 class="section-title">Real people,<br><em>real opinions</em></h2>
+      </div>
+    </div>
+
+    <div class="reviews-carousel-wrap">
+      <div class="reviews-carousel-track" id="rev-track">
+
+        <div class="review-card active">
+          <div class="review-top">
+            <div class="rev-avatar"><img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=200&auto=format&fit=crop" alt="Reviewer"/></div>
+            <div>
+              <div class="rev-name">Fatima Abdullahi</div>
+              <div class="rev-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="rev-date">2 days ago · Abuja</div>
+            </div>
+          </div>
+          <p>This is the real deal. I spent two years in Kano for work and this tastes exactly like the kilishi I used to buy from the market on Fridays. Ordered 1kg, it was gone in two days. My whole family loved it.</p>
+          <div><span class="rev-dish"><i class="fa-solid fa-fire-flame-curved"></i> Classic Suya Kilishi 500g</span></div>
+          <div class="rev-helpful"><span>Helpful?</span><button><i class="fa-regular fa-thumbs-up"></i> Yes (47)</button><button><i class="fa-regular fa-thumbs-down"></i> No</button></div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="rev-avatar"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=200&auto=format&fit=crop" alt="Reviewer"/></div>
+            <div>
+              <div class="rev-name">Chukwuemeka Obi</div>
+              <div class="rev-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="rev-date">4 days ago · UNIBEN, Benin City</div>
+            </div>
+          </div>
+          <p>As a 300-level student, I was shocked — free delivery to UNIBEN is not a lie o. Ordered on Tuesday, arrived Thursday, no delivery charge. The pepper kilishi is insane. Pepper soup peppery levels. 10/10.</p>
+          <div><span class="rev-dish"><i class="fa-solid fa-fire-flame-curved"></i> Extra Pepper Kilishi 500g</span></div>
+          <div class="rev-helpful"><span>Helpful?</span><button><i class="fa-regular fa-thumbs-up"></i> Yes (38)</button><button><i class="fa-regular fa-thumbs-down"></i> No</button></div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="rev-avatar"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&auto=format&fit=crop" alt="Reviewer"/></div>
+            <div>
+              <div class="rev-name">Ngozi Eze</div>
+              <div class="rev-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i></div>
+              <div class="rev-date">1 week ago · Lagos</div>
+            </div>
+          </div>
+          <p>Ordered the Family Pack as a birthday gift for my husband who is obsessed with kilishi. He literally called me to ask where I got it. Packaging was neat, arrived sealed and fresh. Will order again.</p>
+          <div><span class="rev-dish"><i class="fa-solid fa-fire-flame-curved"></i> Family Assorted Pack 1kg</span></div>
+          <div class="rev-helpful"><span>Helpful?</span><button><i class="fa-regular fa-thumbs-up"></i> Yes (29)</button><button><i class="fa-regular fa-thumbs-down"></i> No</button></div>
+        </div>
+
+        <div class="review-card">
+          <div class="review-top">
+            <div class="rev-avatar"><img src="https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200&auto=format&fit=crop" alt="Reviewer"/></div>
+            <div>
+              <div class="rev-name">Yusuf Garba</div>
+              <div class="rev-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+              <div class="rev-date">1 week ago · Port Harcourt</div>
+            </div>
+          </div>
+          <p>I've tried many kilishi brands that deliver but Dera's Kilishi is different. You can taste that it's actually hand-spiced — not the factory stuff. The honey and ginger one is surprisingly addictive. No notes.</p>
+          <div><span class="rev-dish"><i class="fa-solid fa-fire-flame-curved"></i> Honey & Ginger Kilishi 500g</span></div>
+          <div class="rev-helpful"><span>Helpful?</span><button><i class="fa-regular fa-thumbs-up"></i> Yes (61)</button><button><i class="fa-regular fa-thumbs-down"></i> No</button></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="rev-progress"><div class="rev-progress-bar" id="rev-progress-bar"></div></div>
+
+    <div class="reviews-nav">
+      <button class="rev-carousel-btn" id="rev-prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="rev-dots" id="rev-dots"></div>
+      <button class="rev-carousel-btn" id="rev-next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-logo"><i class="fa-solid fa-fire-flame-curved"></i> Dera's Kilishi<span class="logo-dot" style="width:8px;height:8px;"></span></div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+    <a href="#">Wholesale</a>
+  </div>
+  <div class="footer-socials">
+    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+    <a href="#" aria-label="Twitter/X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+  <p style="width:100%;text-align:center;font-size:.78rem;margin-top:8px;">© 2026 Dera's Kilishi. All rights reserved. Free delivery within UNIBEN campus.</p>
+</footer>
+
+<!-- ═══ TOAST ═══ -->
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toast-msg">Added to cart!</span></div>
+
+<script>
+/* ── Nav scroll ── */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+nav.classList.add('scrolled');
+
+/* ── Mobile menu ── */
+const mobileMenu = document.getElementById('mobile-menu');
+const hamburger  = document.getElementById('hamburger');
+const hamburgerIcon = hamburger.querySelector('i');
+
+function openMenu() {
+  mobileMenu.classList.add('open');
+  hamburgerIcon.classList.replace('fa-bars','fa-xmark');
+  hamburger.classList.add('menu-open');
+}
+function closeMenu() {
+  mobileMenu.classList.remove('open');
+  hamburgerIcon.classList.replace('fa-xmark','fa-bars');
+  hamburger.classList.remove('menu-open');
+}
+
+hamburger.addEventListener('click', () => {
+  mobileMenu.classList.contains('open') ? closeMenu() : openMenu();
+});
+document.getElementById('mobile-close').addEventListener('click', closeMenu);
+document.querySelectorAll('.mm-link').forEach(l => {
+  l.addEventListener('click', closeMenu);
+});
+
+/* ── Menu filters ── */
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.menu-card').forEach(card => {
+      const cat = card.dataset.cat || '';
+      card.style.display = (f === 'all' || cat.includes(f)) ? '' : 'none';
+    });
+  });
+});
+
+/* ── Fav toggle ── */
+document.querySelectorAll('.fav-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    btn.classList.toggle('active');
+    const icon = btn.querySelector('i');
+    icon.classList.toggle('fa-regular');
+    icon.classList.toggle('fa-solid');
+  });
+});
+
+/* ── Add to cart toast ── */
+const toast = document.getElementById('toast');
+const toastMsg = document.getElementById('toast-msg');
+let toastTimer;
+document.querySelectorAll('.add-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    toastMsg.textContent = `${btn.dataset.name} added to cart!`;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  });
+});
+
+/* ── Reviews carousel ── */
+(function(){
+  const track    = document.getElementById('rev-track');
+  const cards    = Array.from(track.querySelectorAll('.review-card'));
+  const dotsWrap = document.getElementById('rev-dots');
+  const bar      = document.getElementById('rev-progress-bar');
+  const INTERVAL = 4500;
+  let current = 0;
+  let timer;
+
+  cards.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'rev-dot' + (i === 0 ? ' active' : '');
+    d.setAttribute('aria-label', 'Go to review ' + (i + 1));
+    d.addEventListener('click', () => { goTo(i); resetAuto(); });
+    dotsWrap.appendChild(d);
+  });
+
+  function goTo(n) {
+    cards[current].classList.remove('active');
+    dotsWrap.children[current].classList.remove('active');
+    current = (n + cards.length) % cards.length;
+    cards[current].classList.add('active');
+    dotsWrap.children[current].classList.add('active');
+    startProgressBar();
+  }
+
+  function startProgressBar() {
+    bar.style.transition = 'none';
+    bar.style.width = '0%';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      bar.style.transition = 'width ' + INTERVAL + 'ms linear';
+      bar.style.width = '100%';
+    }));
+  }
+
+  function startAuto() { timer = setInterval(() => goTo(current + 1), INTERVAL); }
+  function resetAuto() { clearInterval(timer); startAuto(); }
+
+  document.getElementById('rev-prev').addEventListener('click', () => { goTo(current - 1); resetAuto(); });
+  document.getElementById('rev-next').addEventListener('click', () => { goTo(current + 1); resetAuto(); });
+  track.addEventListener('mouseenter', () => clearInterval(timer));
+  track.addEventListener('mouseleave', () => resetAuto());
+
+  startProgressBar();
+  startAuto();
+})();
+
+/* ── Helpful buttons toggle ── */
+document.querySelectorAll('.rev-helpful button').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.style.background = 'var(--green-light)';
+    this.style.color = 'var(--green-mid)';
+    this.style.borderColor = 'var(--green-mid)';
+  });
+});
+
+/* ── Scroll reveal ── */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, {threshold:0.12});
+document.querySelectorAll('.menu-card,.pillar').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity .55s ease, transform .55s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
